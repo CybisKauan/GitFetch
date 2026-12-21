@@ -1,108 +1,58 @@
-# GitFetch
+# GITFETCH
+
+**Git Repository Intelligence System**
+
+A command-line application for repository inspection and system information.
 
 <p align="center">
-  <strong>Git Repository Intelligence Tool</strong>
-  <br>
-  Explore your Git repository and system information directly from your terminal.
-</p>
-
-<p align="center">
-  <a href="https://github.com/CybisKauan/GitFetch/blob/Brasil/README.md">
-    <img src="https://img.shields.io/badge/🇧🇷_Português-Brasil-009739?style=for-the-badge" alt="Português Brasileiro">
-  </a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-FF6B35?style=for-the-badge">
-  <img src="https://img.shields.io/badge/python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white">
-  <img src="https://img.shields.io/badge/platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white">
-  <img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge">
+  <img src="https://img.shields.io/badge/RELEASE-1.0.0-CC6A32?style=flat-square">
+  <img src="https://img.shields.io/badge/PLATFORM-WINDOWS-555555?style=flat-square">
+  <img src="https://img.shields.io/badge/LANGUAGE-PYTHON-555555?style=flat-square">
+  <img src="https://img.shields.io/badge/LICENSE-MIT-555555?style=flat-square">
 </p>
 
 ---
 
-## About
+## 01. Overview
 
-**GitFetch** is a lightweight command-line application designed to display useful information about Git repositories and the system where it is running.
+GitFetch is a lightweight command-line system designed to consolidate Git repository metadata and local system information into a structured terminal interface.
 
-Inspired by terminal information tools such as Neofetch, GitFetch brings a repository-oriented approach to the terminal, presenting information about branches, commits, remotes, repository status, and system specifications.
+The application provides a centralized view of repository state, version control metadata, and development environment specifications.
 
-The project aims to provide developers with a quick and organized overview of their development environment without requiring a graphical interface or heavy dependencies.
+GitFetch is developed with a modular architecture, prioritizing maintainability, operational simplicity, and future platform expansion.
 
-### Current Platform Support
+## 02. Core Capabilities
 
-<kbd>Windows</kbd>
+### Repository Intelligence
 
-GitFetch 1.0.0 currently targets Windows environments.
-
-Support for additional operating systems is planned for future releases.
-
----
-
-## Features
-
-### Git Repository Information
-
-- Current active branch.
-- Configured remote repository URL.
-- Latest commit hash.
-- Latest commit message.
-- Commit author.
-- Total commit count.
-- Modified tracked files status.
-- Number of untracked files.
-- Number of staged changes.
-- Repository tags.
-- Configured remotes.
+- Repository detection and identification.
+- Active branch inspection.
+- Commit metadata and history.
+- Remote repository configuration.
+- Working tree status.
+- Staged and untracked file inspection.
+- Repository tag information.
 
 ### System Information
 
-- Operating system and version.
-- Username and hostname.
-- CPU information.
-- CPU core count.
+- Operating system identification.
+- Processor information.
 - System architecture.
-- Python version.
-- RAM usage.
-- Disk usage.
+- Memory utilization.
+- Python runtime information.
+- Available system metrics.
 
-### Display Modes
+### Execution Modes
 
-GitFetch provides three execution modes.
+| Mode | Function |
+|---|---|
+| `git` | Repository information |
+| `system` | System specifications |
+| `full` | Combined information |
 
-**Git Mode**
+## 03. Technical Architecture
 
-Displays Git repository information.
-
-```powershell
-python main.py --mode git
-```
-
-**System Mode**
-
-Displays system specifications.
-
-```powershell
-python main.py --mode system
-```
-
-**Full Mode**
-
-Combines Git repository and system information.
-
-```powershell
-python main.py --mode full
-```
-
----
-
-## Architecture
-
-GitFetch follows a modular architecture that separates repository processing, system information collection, configuration, and terminal rendering.
-
-This separation makes the project easier to maintain, expand, and debug.
-
-### Project Structure
+GitFetch uses a modular Python architecture with separated responsibilities.
 
 ```text
 GitFetch/
@@ -112,281 +62,198 @@ GitFetch/
 ├── requirements.txt
 │
 ├── core/
-│   ├── __init__.py
 │   ├── git.py
 │   └── repository.py
 │
 ├── display/
-│   ├── __init__.py
 │   ├── banner.py
 │   ├── colors.py
 │   └── renderer.py
 │
-└── utils/
-    ├── __init__.py
-    └── system.py
+├── utils/
+│   └── system.py
+│
+├── docs/
+└── tests/
 ```
 
-### Directory Responsibilities
+### Technology Stack
 
-#### Root
-
-**`main.py`**
-
-Application entry point.
-
-Responsible for:
-- Initializing the application.
-- Processing command-line arguments.
-- Selecting the execution mode.
-- Starting the data collection process.
-- Calling the terminal renderer.
-
-**`config.py`**
-
-Central configuration module.
-
-Stores application metadata and default configuration values.
-
-**`requirements.txt`**
-
-Contains the external Python dependencies required by the project.
-
-#### Core
-
-The `core/` directory contains the main application logic.
-
-**`git.py`**
-
-Responsible for Git repository interaction through GitPython.
-
-It handles repository detection, branches, remotes, commits, and repository status.
-
-**`repository.py`**
-
-Acts as the data collection coordinator.
-
-It determines which information should be collected according to the selected execution mode.
-
-#### Display
-
-The `display/` directory handles terminal presentation.
-
-**`banner.py`**
-
-Contains the GitFetch ASCII logo.
-
-**`colors.py`**
-
-Defines the terminal color theme and Rich Console instance.
-
-**`renderer.py`**
-
-Transforms collected information into readable terminal output using Rich components.
-
-#### Utils
-
-The `utils/` directory contains supporting utilities.
-
-**`system.py`**
-
-Collects operating system and hardware information using Python and psutil.
-
----
-
-## Technology Stack
-
-| Technology | Purpose |
+| Component | Technology |
 |---|---|
-| Python 3 | Main programming language |
-| GitPython | Git repository integration |
-| Rich | Terminal interface and formatting |
-| psutil | System resource information |
-| argparse | Command-line argument processing |
+| Runtime | Python 3 |
+| Version Control Integration | GitPython |
+| Terminal Rendering | Rich |
+| System Metrics | psutil |
+| Argument Processing | argparse |
 
-### Why Python?
-
-Python provides a simple and maintainable development environment while allowing GitFetch to interact with Git repositories and operating system information through established libraries.
-
----
-
-## Installation
+## 04. Installation
 
 ### Requirements
 
-- Windows.
-- Python 3 installed.
-- Git installed and available in PATH.
+- Windows 10 or Windows 11.
+- Python 3.
+- Git for Windows.
+- Internet connection for dependency installation.
 
-### 1. Clone the repository
+### Deployment
 
-```powershell
+Clone the repository:
+
+```bash
 git clone https://github.com/CybisKauan/GitFetch.git
-```
-
-### 2. Enter the project directory
-
-```powershell
 cd GitFetch
 ```
 
-### 3. Create a virtual environment
+Create a virtual environment:
 
-```powershell
+```bash
 python -m venv .venv
 ```
 
-### 4. Activate the environment
+Activate the environment:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 5. Install dependencies
+Install dependencies:
 
-```powershell
+```bash
 pip install -r requirements.txt
 ```
 
-### 6. Run GitFetch
+## 05. Execution
 
-```powershell
+GitFetch operates through command-line arguments.
+
+**Repository inspection**
+
+```bash
+python main.py --mode git
+```
+
+**System inspection**
+
+```bash
+python main.py --mode system
+```
+
+**Combined inspection**
+
+```bash
 python main.py --mode full
 ```
 
----
+**Command reference**
 
-## Usage
-
-GitFetch searches for a Git repository from the current working directory and its parent directories.
-
-You can execute it from inside a Git repository:
-
-```powershell
-cd C:\path\to\your-project
-python C:\path\to\GitFetch\main.py --mode git
-```
-
-Use `--help` to see available command-line options:
-
-```powershell
+```bash
 python main.py --help
 ```
 
----
+## 06. Platform Support
 
-## Supporting the Developer
+| Platform | Availability |
+|---|---|
+| Windows 10 | Initial release target |
+| Windows 11 | Initial release target |
+| Linux | Planned — v2.0.0 |
+| macOS | Planned — v2.0.0 |
 
-GitFetch is an independent open-source project developed by **Kauan Cybis**.
+The initial release is developed for Windows environments. Cross-platform compatibility is part of the subsequent development roadmap.
 
-Maintaining and improving an open-source project takes time, research, and development effort.
+## 07. Development Roadmap
 
-If GitFetch is useful to you, consider supporting its development.
+### Release 1.0.0 — Initial Implementation
 
-Every contribution helps with:
+- Windows support.
+- Git repository inspection.
+- System information collection.
+- Three execution modes.
+- Modular architecture.
 
-- Continued development.
-- Bug fixes and improvements.
-- New features.
-- Testing and compatibility.
-- Future releases.
-### Financial Support
+### Release 2.0.0 — Cross-Platform Expansion
 
-Help support the development of GitFetch!
+- Linux compatibility.
+- macOS compatibility.
+- Platform-specific validation.
+- Cross-platform improvements.
 
-GitFetch is an independent open-source project. Financial contributions help maintain the project, improve existing features, and support future development.
+### Release 2.1.0 — Brazilian Localization
 
-#### Developer Support Goal
+- Complete Portuguese localization.
+- Dedicated Brazilian branch.
+- Localized documentation.
+- Brazilian support and donation infrastructure.
 
-**Initial goal: R$ 100,00**
+### Release 3.0.0 — Interactive Environment
 
-<p align="center">
-  <a href="YOUR_PIX_OR_DONATION_LINK">
-    <img src="https://progress-bar.dev/0/?width=500&title=Developer%20Support&suffix=%20%2F%20R%24100" alt="Developer Support Progress">
-  </a>
-</p>
+- Persistent terminal interface.
+- Git Dashboard.
+- Git Graph.
+- System Monitor.
+- Interface themes.
+- Update Checker.
+- Quick Commands.
 
-<p align="center">
-  **R$ 0,00 / R$ 100,00**
-  <br>
-  <sub>Current funding progress</sub>
-</p>
+All roadmap items are planned and subject to implementation and validation.
 
-<p align="center">
-  <a href="YOUR_PIX_OR_DONATION_LINK">
-    <img src="https://img.shields.io/badge/💛_Support_the_Developer-Donate-FF6B35?style=for-the-badge" alt="Support the Developer">
-  </a>
-</p>
+## 08. Project Documentation
 
-Every contribution, regardless of its size, is appreciated.
+Technical documentation is maintained separately from the application source code.
 
-**Where does the support go?**
+| Document | Description |
+|---|---|
+| [Architecture](docs/architecture.md) | Application architecture |
+| [System Design](docs/system-design.md) | Execution and component design |
+| [Development](docs/development.md) | Development environment |
+| [Contributing](docs/contributing.md) | Contribution standards |
+| [Installation](docs/installation.md) | Installation procedure |
+| [Usage](docs/usage.md) | Command-line usage |
+| [Testing](docs/testing.md) | Testing specifications |
+| [Security](docs/security.md) | Security standards |
+| [Roadmap](docs/roadmap.md) | Planned development |
+| [Changelog](docs/changelog.md) | Version history |
 
-- Project development and maintenance.
-- Bug fixes and improvements.
-- New features and functionality.
-- Testing and compatibility.
-- Future GitFetch releases.
+## 09. Contribution Policy
 
-*The progress bar is manually updated and does not automatically verify donations. Financial contributions are entirely voluntary. GitFetch remains free to use.*
+Contributions are accepted through the repository's standard GitHub workflow.
 
----
+All submissions should:
 
-## Contributing
+- Follow the established project architecture.
+- Preserve existing functionality.
+- Include appropriate testing.
+- Maintain documentation consistency.
+- Follow the contribution guidelines.
 
-Contributions are welcome!
+Repository: https://github.com/CybisKauan/GitFetch
 
-If you want to improve GitFetch, fix a bug, or introduce a new feature:
+## 10. Financial Support
 
-1. Fork the repository.
-2. Create a feature branch.
-3. Implement your changes.
-4. Test your implementation.
-5. Submit a Pull Request.
+GitFetch is an independently maintained open-source project.
 
-Example:
+Voluntary financial contributions support maintenance, development, testing, and future improvements.
 
-```powershell
-git switch -c feature/my-feature
-git add .
-git commit -m "feat: add my feature"
-git push origin feature/my-feature
-```
+**Support channels:**
 
----
+- Ko-fi: [Support GitFetch](https://ko-fi.com/YOUR_KOFI_USERNAME)
+- Brazilian payment options: Planned for v2.1.0.
 
-## Development Roadmap
+Financial support is optional and does not restrict access to the software.
 
-Future improvements planned for GitFetch:
-
-- [ ] Interactive mode selector.
-- [ ] Detailed commit history visualization.
-- [ ] Individual file status inspection.
-- [ ] Local and remote branch comparison.
-- [ ] Ahead and behind commit detection.
-- [ ] Improved terminal layout.
-- [ ] Configuration customization.
-- [ ] Additional Git statistics.
-- [ ] Linux support.
-- [ ] Additional platform support.
-- [ ] Automatic donation progress integration.
-
----
-
-## License
+## 11. License
 
 GitFetch is distributed under the MIT License.
 
-See the `LICENSE` file for more information.
+Refer to the [LICENSE](LICENSE) file for the complete terms.
 
 ---
 
-## Developer
+**GITFETCH ENGINEERING**
 
-**Kauan Cybis**
+Project maintained by Kauan Cybis.
 
-Creator and maintainer of GitFetch.
+Repository: https://github.com/CybisKauan/GitFetch
 
-<p align="center">
-  <strong>GitFetch — Understand your repository at a glance.</strong>
-</p>
+*Technical documentation — GitFetch 1.0.0*
