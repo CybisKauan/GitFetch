@@ -3,10 +3,11 @@ from rich.theme import Theme
 
 theme = Theme({
     "orange": "#FF6B35",
-    "primary": "#F5F5F5",
-    "secondary": "#888888",
+    "primary": "#F1F1F1",
+    "secondary": "#858585",
     "success": "#55D187",
-    "error": "#FF5555"
+    "error": "#FF5555",
+    "highlight": "#FF9F43"
 })
 
 console = Console(theme=theme)
