@@ -5,7 +5,7 @@ AUTHOR = "Kauan Cybis"
 DEFAULT_MODE = "full"
 
 MODES = {
-    "1": "GitFetch",
-    "2": "GitFetch System",
-    "3": "GitFetch Full"
+    "1": "Git",
+    "2": "System",
+    "3": "Full"
 }
